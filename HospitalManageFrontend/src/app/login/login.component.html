@@ -1,0 +1,92 @@
+<!-- <ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-content [ngClass]="{'user-login-bg': !isAdminLogin, 'admin-login-bg': isAdminLogin}">
+  <!-- User Login Form -->
+ <div class="back">
+  <section class="center">
+    <div class="login-container p-2 mt-3 mx-3" *ngIf="!isAdminLogin">
+      <img src="assets\Dr.patil.logo1.png" alt="My Image" class="Drpatillogo-image">
+      <h2 class="my-2">User Login</h2>
+      <form [formGroup]="userLoginForm" class=""> 
+        <ion-item>
+          <ion-input type="tel" placeholder="Enter your mobile number" (input)="validateNumber($event)" formControlName="mobile" required
+            maxlength="10"></ion-input>
+        </ion-item>
+
+        <ion-text *ngIf="userLoginForm.get('mobile')?.invalid && userLoginForm.get('mobile')?.touched">
+          <p class="text-danger fw-bold">Mobile number is required and should be valid!</p>
+        </ion-text>
+
+        <ion-item>
+          <ion-input [type]="passwordFieldType" placeholder="Password" formControlName="password" required></ion-input>
+          <ion-icon [name]="passwordIcon" slot="end" (click)="togglePasswordVisibility()"></ion-icon>
+          <!-- <ion-text *ngIf="userLoginForm.get('password')?.invalid && userLoginForm.get('password')?.touched">
+            <p>Password is required!</p>
+          </ion-text> -->
+        </ion-item>
+        <ion-text *ngIf="userLoginForm.get('password')?.invalid && userLoginForm.get('password')?.touched">
+          <p class="text-danger fw-bold">Password is required!</p>
+        </ion-text>
+        
+        <ion-button expand="block" color="primary" (click)="onUserLogin()">Login</ion-button>
+      </form>
+
+      <!-- <div class="forgot-admin">
+        <a href="" routerLink="/user-forgotpassword">Forgot password</a>
+      </div> -->
+
+      <div class="forgot-admin text-center">
+        <a href="" routerLink="/user-forgotpassword">Forgot password ?</a>
+      </div>
+      <div class="join-us">
+        <p class="fw-bold">Don’t have an account? <a routerLink="/register">Join us</a></p>
+      </div>
+      <div class="admin-L">
+        <ion-button expand="block" color="primary" size="small" (click)="showAdminLogin()">Admin Login</ion-button>
+      </div>
+    </div>
+
+
+    <!-- Admin Login Form -->
+
+
+    <div class="admin-login-container p-2 mt-4 mx-3" *ngIf="isAdminLogin">
+      <ion-buttons slot="start">
+        <ion-button (click)="showUserLogin()">
+          <img src="assets\back-arrow.png" alt="My Image" class="back-arrow">
+        </ion-button>
+      </ion-buttons>
+      <img src="assets\Dr.patil.logo1.png" alt="My Image" class="Drpatillogo-image"><br><br>
+      <h2>Admin Login</h2>
+
+      <form [formGroup]="adminLoginForm">
+        <ion-item>
+          <ion-input type="tel" placeholder="Enter your mobile number" (input)="validateNumber($event)" formControlName="mobile" required
+            maxlength="10"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input [type]="passwordFieldType" placeholder="Password" formControlName="password" required></ion-input>
+          <ion-icon [name]="passwordIcon" slot="end" (click)="togglePasswordVisibility()"></ion-icon>
+        </ion-item>
+
+        <ion-button expand="block" color="primary" (click)="onAdminLogin()">Login</ion-button>
+
+        <div class="forgot-admin">
+          <a href="" routerLink="/admin-forgotpassword">Forgot password?</a>
+        </div>
+        <div>
+          <!-- <button expand="block" class="btn btn-outline-secondary" size="small" (click)="showUserLogin()">Back to User
+            Login</button> -->
+        </div>
+      </form>
+    </div>
+  </section>
+ </div>
+</ion-content>

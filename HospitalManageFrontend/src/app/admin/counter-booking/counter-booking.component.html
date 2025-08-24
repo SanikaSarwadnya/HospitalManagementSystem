@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="navigateback()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Counter Booking</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="container1">
+    <div class="Appointment-booking">
+    <h2>Book Counter Appointment</h2>
+    <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+
+      <ion-item>
+        <ion-label>Doctor / डॉक्टर</ion-label>
+        <ion-select (ionChange)="onDoctorSelected($event)" placeholder="Select Doctor">
+          <ion-select-option *ngFor="let doctor of Doctors" [value]="doctor.doctor_id">
+            {{ doctor.doctor_name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+         
+
+      <!-- <ion-item>
+        <ion-label position="floating">Appointment Reason / भेटीचे कारण</ion-label> -->
+        <ion-input class="my-2" label="Appointment Reason / भेटीचे कारण" label-placement="floating" fill="outline" formControlName="appointment_name" (input)="validateInput($event)"></ion-input>
+      <!-- </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Patient Name / रुग्णाचे नाव</ion-label> -->
+        <ion-input class="my-2" label="Patient Name / रुग्णाचे नाव" label-placement="floating" fill="outline"  formControlName="patient_name" (input)="validateInputName($event)"></ion-input>
+      <!-- </ion-item> -->
+
+      <!-- <ion-item>
+        <ion-label position="floating">Patient Age / रुग्णाचे वय</ion-label> -->
+        <ion-input class="my-2" label="Patient Age / रुग्णाचे वय" label-placement="floating" fill="outline" formControlName="patient_age" maxlength="2" type="text" (input)="validateAge($event)"></ion-input>
+      <!-- </ion-item> -->
+
+      <ion-item>
+        <ion-label>Gender / लिंग</ion-label>
+        <ion-select formControlName="gender"> <!-- Gender dropdown -->
+          <ion-select-option value="MALE">MALE</ion-select-option>
+          <ion-select-option value="FEMALE">FEMALE</ion-select-option>
+          <ion-select-option value="TRANSGENDER">TRANSGENDER</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- <ion-item>
+        <ion-label position="floating">Patient Contact / मोबाईल</ion-label> -->
+        <ion-input class="my-2" label="Patient Contact / मोबाईल" label-placement="floating" fill="outline" formControlName="patient_contact" (input)="validateNumber($event)" maxlength="10" type="text" ></ion-input>
+      <!-- </ion-item> -->
+
+      <!-- <ion-item>
+        <ion-label position="floating">Patient Address / पत्ता</ion-label> -->
+        <ion-input class="my-2" label="Patient Address / पत्ता" label-placement="floating" fill="outline" formControlName="address" (input)="validateInputAddress($event)" type="text"></ion-input>
+      <!-- </ion-item> -->
+
+      <!-- <ion-item>
+        <ion-label position="floating">Appointment Date / भेटीची तारीख</ion-label> -->
+        <ion-input class="my-2" label="Appointment Date / भेटीची तारीख" label-placement="floating" fill="outline" formControlName="appointment_date" [min]="minDate" [max]="maxDate" type="date"></ion-input>
+      <!-- </ion-item>  -->
+
+      <ion-button class="mt-4" expand="full" type="submit">Book Appointment</ion-button>
+    </form>
+  </div>
+  </div>
+</ion-content>

@@ -1,0 +1,98 @@
+:host {
+    display: block;
+    height: 100%;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  
+
+/* Ensure the header and toolbar styles don't hide the back button */
+ion-header {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+ion-toolbar {
+  --background: transparent;
+  --color: #ffffff;
+}
+  
+  .container1 {
+    padding: 20px;
+    // max-width: 600px;
+    width: 100%;
+    --background: linear-gradient(to bottom right,rgba(156, 167, 203, 0.7), rgba(108, 177, 205, 0.7));
+    background-image: url('/assets/blurDr1.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    // border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+  
+  .Appointment-booking{
+    background-color: rgba(146, 193, 224, 0.5);
+    /* Semi-transparent white */
+    border-radius: 0px;
+    /* Rounded corners */
+    box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: 20px auto;
+    text-align: center;
+    box-sizing: border-box;
+    background-size: cover;
+  }
+
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  
+  ion-item {
+    margin-bottom: 0;
+    --background: #f8f9fa;
+    --border-color: #dee2e6;
+    --color: #495057;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  ion-label {
+    color: #495057;
+  }
+  
+  ion-input,
+  ion-select,
+  ion-datetime {
+    --padding-start: 12px;
+    --box-shadow: none;
+    background-color: white;
+  }
+  
+  ion-input:focus,
+  ion-select:focus,
+  ion-datetime:focus {
+    box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.3);
+  }
+  
+  ion-button {
+    --background: #2e409d;
+    --border-radius: 50px;
+    margin-top: 10px;
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  ion-button:hover {
+    --background: #03ae08;
+  }
+  

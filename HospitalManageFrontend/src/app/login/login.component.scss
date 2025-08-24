@@ -1,0 +1,223 @@
+/* Apply a gradient background to the entire content */
+.back {
+  // --background: linear-gradient(to bottom right, #4a90e2, #50e3c2);
+  // --background: linear-gradient(to bottom right, rgba(96, 191, 217, 0.7), rgba(73, 121, 198, 0.7)),
+  //   url('../../assets/dr anime.png')no-repeat center center / cover;
+background-image: url('../../assets/dr anime.png');
+  height: 100vh;
+  text-align: center;
+  align-items: center;
+  background-size: cover;
+  // background-position: center;
+  background-repeat: no-repeat;
+  // display: flex;
+  // justify-content: center;
+}
+
+.admin-login-bg {
+  --background: linear-gradient(to bottom right, rgba(96, 191, 217, 0.7), rgba(73, 121, 198, 0.7)),
+    url('../../assets/GirlDr-3.jpg') no-repeat center center / cover;
+  height: 100vh;
+  text-align: center;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+}
+
+p{
+  margin-bottom: 0;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* Center-align the content and add padding */
+.login-container {
+  text-align: center;
+  // padding: 60px;
+  background-color: rgba(202, 217, 248, 0.5);
+  /* Semi-transparent white */
+  border-radius: 10px;
+  /* Rounded corners */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px; 
+}
+.Drpatillogo-image{
+  width: 80px;
+  height: 80px;
+}
+.back-arrow{
+  width:20px;
+  height: 20px;
+}
+
+/* Style the heading */
+h2 {
+  font-size: 28px;
+  /* Larger font size */
+  color: #333;
+  /* Dark text color */
+  margin-bottom: 0;
+  font-weight: 600;
+  /* Bold text */
+}
+
+/* Style the ion-items */
+ion-item {
+  --background: rgba(253, 254, 255, 0.8);
+  /* Semi-transparent input background */
+  --border-color: #ddd;
+  border-radius: 10px;
+  margin-bottom: 0;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  /* Light shadow */
+}
+
+/* Style the input fields */
+ion-input {
+  --padding-start: 12px;
+  color: black;
+  /* Add padding inside input fields */
+}
+
+/* Style the icons within ion-items */
+ion-icon {
+  color: #000000;
+  font-size: 22px;
+  /* Slightly larger icons */
+}
+
+/* Style the login button */
+ion-button {
+  margin-top: 10px;
+  --border-radius: 8px;
+  --background: linear-gradient(to right, #4a90e2, #50e3c2);
+  /* Gradient background */
+  --color: #fff;
+  /* White text color */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* Smooth animation */
+}
+
+/* Add hover effect to the login button */
+ion-button:hover {
+  transform: scale(1.05);
+  /* Slightly enlarge the button */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  /* Enhance shadow */
+}
+
+/* Style the forgot password and admin section */
+.forgot-admin {
+  margin-top: 15px;
+}
+
+/* Style the links in forgot-admin */
+.forgot-admin a {
+  // color: #007aff;
+  // text-decoration: none;
+  font-weight: bold;
+  /* Remove underline */
+}
+
+.admin-L {
+  text-align: center;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+/* Style the join us section */
+.join-us {
+  margin-top: 5px;
+  color: #333;
+  /* Dark text color */
+
+}
+
+/* Style the join us link */
+.join-us a {
+  // color: #007aff;
+  // text-decoration: none;
+  /* Remove underline */
+  font-weight: bold;
+  /* Bold text */
+}
+
+/* Optional: Style the back button (if necessary) */
+ion-back-button {
+  color: #007aff;
+  /* Button color */
+}
+
+/* Admin login container */
+
+.admin-login-container {
+  background-color: rgba(202, 217, 248, 0.5);
+  /* Semi-transparent white */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  // height: 90%;
+  margin: 20px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 400px; 
+}
+
+h2 {
+  font-size: 24px;
+}
+
+/* Input styling */
+ion-item {
+  --background: rgba(255, 255, 255, 0.8);
+  /* Semi-transparent input background */
+  border-radius: 8px;
+  margin-bottom: 0;
+}
+
+/* Button styling */
+ion-button {
+  margin-top: 10px;
+  --border-radius: 8px;
+  // color: #4a90e2;
+  // background-color: #61a7f8;
+  text-align: center;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+ion-icon {
+  font-size: 24px;
+  cursor: pointer;
+  color: #000000;
+  /* Eye icon color */
+}
+
+
+@media (min-width:768px) {
+
+  .login-container {
+    text-align: center;
+    max-width: 400px;
+  }
+}
+@media (max-width: 767px) {
+  .admin-login-container {
+    max-width: 90%; 
+  }
+}
+@media (min-width: 768px) {
+  .admin-login-container {
+    max-width: 400px; /* Max width on larger screens */
+  }
+}

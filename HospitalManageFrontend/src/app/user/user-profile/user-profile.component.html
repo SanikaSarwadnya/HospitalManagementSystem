@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="profile-card">
+
+  
+  <div class="profile-container">
+    <div class="rel">
+      <div class="profile-picture">
+        <img [src]="profileIMG" alt="Profile Picture" />
+      </div>
+      <input type="file" id="fileInput" (change)="onFileChange($event)" style="display: none;" />
+      <ion-icon name="camera" class="edit-icon" (click)="triggerFileInput()"></ion-icon>
+    </div>
+
+  </div>
+  
+
+  <form [formGroup]="profileForm" class="bg-light p-3 rounded-4">
+    <!-- <ion-item lines="none">
+      <ion-label position="floating">Name</ion-label> -->
+      <ion-input class="my-2" label="Name" label-placement="floating" fill="outline" formControlName="name" placeholder="Uma Patil"></ion-input>
+    <!-- </ion-item>
+
+    <ion-item lines="none">
+      <ion-label position="floating">Contact Number</ion-label> -->
+      <ion-input color="dark" class="my-2" label="Contact Number" label-placement="floating" fill="outline"
+        formControlName="contactNumber"
+        placeholder="9080706050"
+        type="text"
+        maxlength="10"
+        (input)="validateNumber($event)"
+      ></ion-input>
+    <!-- </ion-item> -->
+
+    <!-- <ion-item lines="none">
+      <ion-label position="floating">Date of Birth</ion-label> -->
+      <ion-input class="my-2" label="Date of Birth" label-placement="floating" fill="outline"
+        formControlName="dateOfBirth"
+        placeholder="DD MM YYYY"
+        type="text"
+      ></ion-input>
+    <!-- </ion-item>
+
+    <ion-item lines="none">
+      <ion-label position="floating">Email</ion-label> -->
+      <ion-input class="my-2" label="E-mail" label-placement="floating" fill="outline"
+        formControlName="email"
+        placeholder="example@example.com"
+        type="email"
+      ></ion-input>
+    <!-- </ion-item>
+
+    <ion-item lines="none">
+      <ion-label position="floating">Location</ion-label> -->
+      <ion-input class="my-2" label="Location" label-placement="floating" fill="outline" formControlName="location" placeholder="Add Details"></ion-input>
+    <!-- </ion-item> -->
+
+    <ion-button expand="block" class="done-button mt-4" (click)="onSubmit()">Update Profile</ion-button>
+  </form>
+  </div>
+</ion-content>

@@ -1,0 +1,7 @@
+{
+  "name": "HospitalAppointment",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

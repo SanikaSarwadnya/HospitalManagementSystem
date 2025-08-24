@@ -1,0 +1,67 @@
+<ion-header>
+  <ion-toolbar color="" class="">
+    <ion-buttons slot="start" class="">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Doctor's Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card class="ion-padding rounded-4">
+    <div class="status-badge">
+      <!-- Active/Inactive Badge -->
+      <ion-badge [color]="activeStatus ? 'success' : 'danger'" (click)="toggleStatus()" style="cursor: pointer;"
+        class="px-4 py-2">
+        {{ activeStatus ? 'Active' : 'Inactive' }}
+      </ion-badge>
+    </div>
+    <div class="profile-card">
+      <div class="profile-container">
+        <div class="rel">
+          <div class="profile-picture">
+            <img [src]="profileImage" alt="Profile Picture" />
+          </div>
+          <input type="file" id="fileInput" (change)="onFileChange($event)" style="display: none;" />
+          <ion-icon name="camera" class="edit-icon" (click)="triggerFileInput()"></ion-icon>
+        </div>
+
+      </div>
+
+      <form [formGroup]="profileForm">
+        <!-- Profile Form Fields -->
+        <!-- <ion-item lines="none"> -->
+        <!-- <ion-label position="floating">Doctor's Name</ion-label> -->
+        <ion-input class="my-2" label="Doctor's Name" label-placement="floating" fill="outline"
+          formControlName="doctor_name" placeholder="Dr. Patil"></ion-input>
+        <!-- </ion-item> -->
+
+        <!-- <ion-item lines="none"> -->
+        <!-- <ion-label position="floating">Doctor's Email</ion-label> -->
+        <ion-input class="my-2" label="Doctor's Email" label-placement="floating" fill="outline"
+          formControlName="doctor_email" placeholder="example@example.com" type="email"></ion-input>
+        <!-- </ion-item> -->
+
+        <!-- <ion-item lines="none"> -->
+        <!-- <ion-label position="floating">Doctor's Mobile</ion-label> -->
+        <ion-input class="my-2" label="Doctor's Mobile" label-placement="floating" fill="outline"
+          formControlName="doctor_mobile" placeholder="+8801800000000" type="tel"></ion-input>
+        <!-- </ion-item> -->
+
+        <!-- <ion-item lines="none"> -->
+        <!-- <ion-label position="floating">Doctor's Specialization</ion-label> -->
+        <ion-input class="my-2" label="Doctor's Specialization" label-placement="floating" fill="outline"
+          formControlName="specialization" placeholder="e.g. Cardiologist"></ion-input>
+        <!-- </ion-item> -->
+
+        <!-- <ion-item lines="none">
+        <ion-label position="floating">Doctor's Qualification</ion-label> -->
+        <ion-input class="my-2" label="Doctor's Qualification" label-placement="floating" fill="outline"
+          formControlName="qualifications" placeholder="e.g. MBBS, MD"></ion-input>
+        <!-- </ion-item> -->
+
+        <ion-button expand="block" class="done-button mt-4" (click)="onSubmit()">Update Profile</ion-button>
+      </form>
+    </div>
+  </ion-card>
+</ion-content>

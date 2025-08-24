@@ -1,0 +1,85 @@
+.appointments-container {
+    padding: 16px;
+    /* Add padding to the container */
+  
+  }
+  
+  
+  
+  /* Ensure the header and toolbar styles don't hide the back button */
+  ion-header {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+  }
+  
+  ion-toolbar {
+    --background: transparent;
+    --color: #ffffff;
+  }
+  
+  .appointment-card {
+    margin-bottom: 16px;
+    /* Space between cards */
+    border-radius: 8px;
+    /* Rounded corners for the card */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    /* Subtle shadow effect */
+    background-color: rgba(146, 223, 224, 0.5);
+  }
+  
+  
+  ion-card-header {
+    background-color: #eaeeef;
+    /* Light background for card header */
+    border-top-left-radius: 8px;
+    /* Rounded top left */
+    border-top-right-radius: 8px;
+    /* Rounded top right */
+    padding: 12px;
+    /* Padding inside the header */
+  }
+  
+  ion-card-title {
+    font-size: 1.2em;
+    /* Larger font size for title */
+    color: black;
+    /* Black color for title text */
+  }
+  
+  ion-card-content {
+    padding: 12px;
+    /* Padding inside the card content */
+  }
+  
+  p {
+    margin: 4px 0;
+    /* Space between paragraphs */
+    font-size: 1em;
+    /* Default font size */
+    color: black;
+    /* Black color for all paragraph text */
+  }
+  
+  strong {
+    color: black;
+    /* Black color for strong text */
+  }
+  
+  ng-template {
+    text-align: center;
+    /* Center the no appointments message */
+    margin-top: 20px;
+    /* Add some space above */
+    font-size: 1.1em;
+    /* Slightly larger font size for the message */
+    color: black;
+    /* Black color for the message */
+  }
+  
+  ion-content {
+    --background: linear-gradient(to bottom right, rgba(90, 152, 153, 0.5), rgba(90, 109, 126, 0.7));
+    background-image: url('/assets/cartoonNurse.png');
+  
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }

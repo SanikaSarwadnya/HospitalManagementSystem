@@ -1,0 +1,307 @@
+.doctor-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  border-radius: 10px;
+  color: #fff;
+}
+
+
+/* Ensure the header and toolbar styles don't hide the back button */
+ion-header {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+ion-toolbar {
+  --background: transparent;
+  --color: #ffffff;
+}
+
+
+.doctor-details {
+  flex-grow: 1;
+  margin-left: 10px;
+}
+
+.doctor-details h3 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.doctor-details p {
+  margin: 2px 0 0 0;
+  font-size: 14px;
+  color: #e0f7fa;
+}
+
+.date-selection {
+  // display: flex;
+  // background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 30px auto;
+  padding: 20px;
+  background:   rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.date-selection ion-item {
+  --background: transparent;
+  border: none;
+}
+
+.date-selection ion-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #007aff;
+  margin-right: 10px;
+}
+
+.date-selection ion-input {
+  font-size: 16px;
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  color: #333;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.date-selection ion-input:focus {
+  border-color: #007aff;
+  background-color: #fff;
+}
+
+.date-selection ion-input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(45%) sepia(78%) saturate(4559%) hue-rotate(187deg) brightness(95%) contrast(105%);
+}
+
+.bookings-section {
+  // margin: 20px 0;
+  // padding: 10px;
+  // background-color: #70a4c9;
+  // border-radius: 12px;
+  // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  // width: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 30px auto;
+  padding: 20px;
+  background:   rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+}
+
+.bookings-section h3 {
+  
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #007aff;
+  font-weight: 600;
+  text-align: center;
+}
+
+.booking-slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  justify-items: center;
+}
+
+ion-button {
+  // width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: bold;
+  // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+ion-button:hover {
+  transform: scale(1.05);
+}
+
+ion-button[ng-reflect-color="success"] {
+  background-color: #28a745 !important;
+  color: #fff;
+}
+
+ion-button[ng-reflect-color="light"] {
+  background-color: #f0f0f0 !important;
+  color: #555;
+}
+
+ion-button[ng-reflect-color="light"]:hover {
+  background-color: #ddd !important;
+}
+
+@media (max-width: 768px) {
+  .booking-slots {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  ion-button {
+    // width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-slots {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  ion-button {
+    // width: 40px;
+    height: 40px;
+  }
+
+  .doctor-details h3 {
+    font-size: 16px;
+  }
+
+  .doctor-details p {
+    font-size: 12px;
+  }
+}
+
+.modal-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.modal-content h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  font-size: 16px;
+  color: #0e0000;
+}
+
+.custom-modal {
+  --width: 80vw; /* Set width to 80% of viewport width */
+  --max-width: 600px; /* Optional: Set a maximum width */
+  --height: auto; /* Adjust height based on content */
+  --max-height: 80vh; /* Optional: Set a maximum height */
+  --border-radius: 12px; /* Optional: Set border radius for rounded corners */
+  margin: auto; /* Center the modal horizontally */
+}
+
+.custom-modal .modal-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.custom-modal ion-header {
+  --background: #007aff;
+  color: #fff;
+}
+
+.custom-modal ion-button {
+  color: #fff;
+}
+
+.modal-content {
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.completed-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #28a745;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+h2 {
+  text-align: center;
+  color: #4facfe;
+  margin-bottom: 20px;
+}
+
+p {
+  margin: 10px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.complete-appointment-button {
+  background: linear-gradient(45deg, #ff6a00, #ff4500);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.complete-appointment-button:hover {
+  background: linear-gradient(45deg, #ff4500, #ff6a00);
+}
+
+.buttonToFetch {
+  justify-content: center;
+  font-size: small;
+  align-items: center;
+}
+
+.center{
+  text-align: center;
+}
+
+.selectDate{
+  ion-input{
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(255, 255, 255, 0.5);
+    // background-color: white ;
+  }
+}
+ion-content{
+--background: linear-gradient(to bottom right,rgba(156, 167, 203, 0.7), rgba(108, 177, 205, 0.7));
+background-image: url('/assets/blurDr1.jpg');
+
+background-repeat: no-repeat;
+background-position: center;
+background-size: cover;
+}
+
+.cancelled-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #f50808;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: bold;
+}

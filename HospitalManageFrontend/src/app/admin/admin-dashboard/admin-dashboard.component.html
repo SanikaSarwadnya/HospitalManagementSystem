@@ -1,0 +1,104 @@
+<ion-header>
+  <ion-toolbar color="">
+    <ion-buttons slot="start">
+      <ion-button (click)="openMenu()">
+        <ion-icon class="menubar" name="menu-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-title>{{ DoctordetailName }}</ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button (click)="openNotifications()" class="notification-button">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <ion-badge color="danger" class="notification-badge">{{ length }}</ion-badge>
+      </ion-button>
+    </ion-buttons>
+    
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+  <ion-searchbar
+    [(ngModel)]="searchTerm"
+    (ionInput)="onSearch()"
+    placeholder="Search for patients..."
+    debounce="500"
+    class="custom-searchbar"
+    (input)="validateInputName($event)"
+  ></ion-searchbar>
+
+  <!-- Display Search Results -->
+  <ion-grid *ngIf="searchResults.length > 0" class="search-results">
+    <ion-row>
+      <ion-col size="12" size-md="6" *ngFor="let result of searchResults">
+        <ion-card class="search-card">
+          <ion-card-header class="card-header">
+            <div class="profile-image">
+              <img [src]="result.profile_image_link" alt="image">
+            </div>
+            <div class="card-info">
+              <ion-card-title>{{ result.patient_name }}</ion-card-title>
+              <ion-card-title>{{ result.patient_mobile }}</ion-card-title>
+              <ion-card-title>{{ result.address }}</ion-card-title>
+            </div>
+          </ion-card-header>
+          
+          <ion-card-content>
+            <!-- Add additional patient details here if needed -->
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+
+  <!-- Hide appointment cards if there are search results -->
+  <ion-item *ngIf="searchResults.length === 0">
+    <ion-label>Select Doctor</ion-label>
+    <ion-select [(ngModel)]="selectedDoctorId" (ionChange)="onDoctorChange($event)">
+      <ion-select-option *ngFor="let doctor of Doctors" [value]="doctor.doctor_id">
+        {{ doctor.doctor_name }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-grid *ngIf="searchResults.length === 0">
+    <ion-row>
+      <ion-col size="12" size-md="4" class="ion-text-center">
+        <ion-card (click)="goToAppointments('today')">
+          <ion-card-header>
+            <ion-card-title>Today's</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <h2>{{ todayAppointments }}</h2>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+  
+      <ion-col size="12" size-md="4" class="ion-text-center">
+        <ion-card (click)="goToAppointments('yesterday')">
+          <ion-card-header>
+            <ion-card-title>Yesterday's</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <h2>{{ yesterdayAppointments }}</h2>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+  
+      <ion-col size="12" size-md="4" class="ion-text-center">
+        <ion-card (click)="goToAppointments('tomorrow')">
+          <ion-card-header>
+            <ion-card-title>Tomorrow's</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <h2>{{ tomorrowAppointments }}</h2>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  
+</ion-content>

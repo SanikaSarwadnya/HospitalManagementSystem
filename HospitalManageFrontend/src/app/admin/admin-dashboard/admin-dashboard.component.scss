@@ -1,0 +1,187 @@
+ion-card {
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    background-image: linear-gradient(to top, #fbc2eb 0%, #a6c1ee 100%);
+  }
+
+  
+/* Ensure the header and toolbar styles don't hide the back button */
+ion-header {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+ion-toolbar {
+  --background: transparent;
+  --color: #ffffff;
+}
+
+  
+  ion-card:hover {
+    transform: scale(1.05);
+  }
+  
+  ion-card-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+  
+  ion-card-content {
+    font-size: 2rem;
+    color: var(--ion-color-primary);
+  }
+  
+  ion-card {
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    padding: 15px;
+  }
+  
+  ion-card:hover {
+    transform: scale(1.05);
+  }
+  
+  ion-card-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+  
+  ion-card-content {
+    font-size: 2rem;
+    color: var(--ion-color-primary);
+  }
+  
+  ion-col {
+    margin-bottom: 20px;
+  }
+  
+  .custom-searchbar {
+    --padding-start: 0;
+    --padding-end: 0;
+    --background: #fff;
+    --border-radius: 20px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --height: 50px;
+    margin: 16px;
+  }
+  
+  .search-icon {
+    color: var(--ion-color-primary);
+    cursor: pointer;
+    font-size: 24px;
+    margin-right: 10px;
+  }
+  
+  ion-searchbar {
+    --padding-start: 12px; /* Adjust padding to accommodate the icon */
+  }
+  
+  @media (max-width: 576px) {
+    .custom-searchbar {
+      margin: 8px;
+    }
+  
+    .search-icon {
+      font-size: 20px;
+    }
+  }
+  
+  .custom-searchbar {
+    margin-bottom: 10px;
+  }
+  
+  .search-results {
+    margin-top: 10px;
+  }
+  
+  .search-card {
+    border: 1px solid #ddd;  /* Light gray border */
+    background-color: #fff;  /* White background */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);  /* Shadow effect */
+    border-radius: 8px;  /* Rounded corners */
+    margin-bottom: 10px;  /* Space between cards */
+  }
+  
+  .search-card ion-card-header {
+    background-color: #f0f0f0;  /* Light gray background for the header */
+    border-bottom: 1px solid #ddd;  /* Border below header */
+  }
+  
+  .search-card ion-card-title {
+    font-size: 1.2em;  /* Larger font size for the title */
+  }
+  
+  .search-card ion-card-content {
+    font-size: 1em;  /* Normal font size for the content */
+  }
+  
+  .card-header {
+  display: flex;
+  align-items: center;  /* Align items vertically center */
+  justify-content: space-between;  /* Space out items if needed */
+}
+
+.profile-image {
+  margin-right: 10px;  /* Space between image and text */
+}
+
+.profile-image img {
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;  /* Optional: Makes the image circular */
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;  /* Stack titles vertically */
+}
+
+.card-info ion-card-title {
+  margin: 2px 0;  /* Space between titles */
+}
+
+.card-header {
+flex-direction: row;
+  align-items: center;  /* Vertically centers the items */
+  padding: 10px;  /* Optional: Adds padding around the card header */
+}
+
+.profile-image {
+  margin-right: 15px;  /* Space between image and text */
+}
+
+.profile-image img {
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;  /* Optional: Makes the image circular */
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;  /* Stack titles vertically */
+}
+
+.card-info ion-card-title {
+  margin: 2px 0;  /* Space between titles */
+}
+
+.notification-button {
+  position: relative; /* Set position to relative for absolute positioning of the badge */
+  font-size: 1.2rem;
+}
+
+.notification-badge {
+  position: absolute; /* Position the badge absolutely */
+  top: -5px; /* Adjust top position */
+  right: -5px; /* Adjust right position */
+  font-size: 0.8rem; /* Optional: Adjust font size for the badge */
+  min-width: 20px; /* Optional: Set a minimum width for the badge */
+  border-radius: 50%;
+}
+
+.menubar {
+  font-size: 1.8rem;
+}

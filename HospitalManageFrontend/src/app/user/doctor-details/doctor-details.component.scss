@@ -1,0 +1,151 @@
+ion-header {
+    // --background: #ffffff;
+    --color: #2d3436;
+  
+    ion-title {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+  }
+  
+  .bgc{
+    background-color: white;
+    border-radius: 5px;
+  }
+
+  ion-toolbar {
+    --background: transparent;
+    color: white;
+  }
+
+
+  
+  ion-header{
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+  }
+  
+  .background {
+    --background: linear-gradient(to bottom right,rgba(156, 167, 203, 0.7), rgba(108, 177, 205, 0.7));
+    background-image: url('/assets/DrWithPatientAnime1.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+  
+  .doctor-card {
+    margin: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color:  rgba(169, 211, 214, 0.5);
+    
+    ion-card-content{
+      p{
+        color: #0a0b0b;
+      }
+    }
+    ion-item {
+      --background: transparent;
+  
+      ion-avatar {
+        width: 80px;
+        height: 80px;
+        border: 2px solid white;
+      }
+  
+      ion-label {
+        h2 {
+          font-size: 1.6rem;
+          font-weight: bold;
+          margin: 0;
+          color: #2d3436;
+        }
+        p {
+          color: #0a0b0b;
+          margin: 5px 0;
+        }
+  
+        ion-badge {
+          display: block;
+          margin-top: 10px;
+          color: #ffeb3b;
+        }
+      }
+  
+      ion-icon[name="heart"] {
+        font-size: 1.5rem;
+        color: #e74c3c;
+      }
+    }
+  
+    ion-button {
+      margin-top: 10px;
+      // background-color: #6d65ad;
+      border-radius: 25px;
+      color: rgb(252, 249, 249);
+      background-color: aqua;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+  }
+  
+  .stats-grid {
+    margin: 20px 0;
+    
+    .stat-card {
+      background-image: linear-gradient(to top, #fbc2eb 0%, #a6c1ee 100%);
+      text-align: center;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+      h4 {
+        font-size: 1.4rem;
+        margin: 0;
+        color: #2d3436;
+      }
+  
+      p {
+        color: #636e72;
+        margin: 2px 0 0;
+      }
+    }
+  }
+  
+  .services-card {
+    margin: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color:  rgba(169, 211, 214, 0.5);
+    ion-card-title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #2d3436;
+    }
+  
+    ion-card-content {
+      ul {
+        list-style: none;
+        padding-left: 0;
+  
+        li {
+          margin-bottom: 10px;
+          font-size: 1.1rem;
+          color: #000000;
+          display: flex;
+          align-items: center;
+          background-color: white;
+          border-radius: 5px;
+          padding: 5px;
+  
+          &:before {
+            content: "✔️";
+            margin-right: 10px;
+            color: #34c759;
+          }
+        }
+      }
+    }
+  }
+  

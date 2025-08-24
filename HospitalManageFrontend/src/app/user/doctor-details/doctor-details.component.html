@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/user-dashboard">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Doctor Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+  <ion-card class="doctor-card">
+    <ion-item lines="none" class="bgc">
+      <ion-avatar slot="start">
+        <img [src]="DoctordetailImage" alt="Doctor Image">
+      </ion-avatar>
+      <ion-label>
+        <h2>{{DoctordetailName}}</h2>
+        <p>{{DoctordetailSpecification}}</p>
+      </ion-label>
+    </ion-item>
+    <ion-card-content class="p-0">
+      <div class="bgc mt-2 py-2 px-4 ">
+       <div class="row">
+        <p class="col-4 text-md-end">Mobile : </p> <p class="col-8">{{DoctordetailMobile}}</p>
+       </div>
+        <div class="row">
+          <p class="col-4 text-md-end">E-mail : </p> <p class="col-8">{{DoctordetailEmail}}</p>
+        </div>
+      </div>
+      <ion-button expand="block" (click)="bookAppointment()">Book Now</ion-button>
+      <p style="color: red; text-align: center; margin-top: 10px;" *ngIf="!doctorStatus">
+        Doctor is not available right now in the Hospiotal but you can still Book Appointment for future Reference!
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-grid class="stats-grid">
+    <ion-row>
+      <ion-col>
+        <div class="stat-card">
+          <h4>{{ appointmentCount }}</h4>
+          <p>Today</p>
+        </div>
+      </ion-col>
+      <ion-col>
+        <div class="stat-card">
+          <h4>{{ allAppointmentsLength }}</h4>
+          <p>Appointments</p>
+        </div>
+      </ion-col>
+      <ion-col>
+        <div class="stat-card">
+          <h4>{{ allPatientLength }}</h4>
+          <p>Patient</p>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-card class="services-card">
+    <ion-card-header>
+      <ion-card-title>Available Facilities</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ul>
+        <li>ICU</li>
+        <li>Opration Theatre</li>
+        <li>C-Arm</li>
+        <li>Defibrillator</li>
+        <li>Phototherapy</li>
+        <li>Monitor</li>
+        <li>Syringe Pump</li>
+        <li>Ventilator</li>
+        <li>Pathology</li>
+        <li>Sonography</li>
+        <li>Digital X-ray</li>
+        <li>Traction machine</li>
+      </ul>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3793.809866084391!2d75.5150978177855!3d18.034025411133687!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTjCsDAxJzU5LjkiTiA3NcKwMzAnNTcuNCJF!5e0!3m2!1sen!2sin!4v1727095510662!5m2!1sen!2sin"
+      width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </ion-card>
+</ion-content>

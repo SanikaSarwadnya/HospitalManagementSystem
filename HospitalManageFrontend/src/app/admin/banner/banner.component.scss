@@ -1,0 +1,115 @@
+ion-content {
+    // --background: radial-gradient(circle, #f0f4f9 20%, #e0f7f1 100%);
+    --background: linear-gradient(to bottom right,rgba(156, 167, 203, 0.7), rgba(108, 177, 205, 0.7));
+    background-image: url('/assets/dr image2-1.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+  .ion-padding {
+    background-color: rgba(157, 214, 204, 0.5);
+    /* Semi-transparent white */
+    // border-radius: 0px;
+    /* Rounded corners */
+    box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .align{
+    display: flex;
+    align-items: center;
+  }
+  
+  .my-2{
+    color: #080808;
+    --border-color:rgb(17, 18, 18);
+  }
+  
+  ion-header{
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+  }
+  
+  ion-toolbar {
+    --background: transparent;
+    color: #ffffff;
+  }
+  
+  
+    h2.form-title {
+      text-align: center;
+      font-size: 1.5rem;
+      color: #2f0440;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    
+    form {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    /* Password Field Styling */
+    ion-item {
+      width: 90%;
+      margin-bottom: 15px;
+      --highlight-color-focused: #2bb673; /* Green for valid */
+    }
+    
+    ion-item.ion-invalid {
+      --highlight-color-focused: #d43f3a; /* Red for invalid */
+    }
+    
+    ion-input {
+      --padding-start: 10px;
+    }
+    
+    /* Match Check Icons */
+    ion-item.valid ion-input {
+      --highlight-color-focused: #2bb673; /* Green for match */
+    }
+    
+    ion-item.invalid ion-input {
+      --highlight-color-focused: #d43f3a; /* Red for mismatch */
+    }
+    
+    /* Error Message for Mismatch */
+    .error-message {
+      color: #d43f3a;
+      font-size: 0.8rem;
+      margin-top: -10px;
+      text-align: left;
+      width: 90%;
+    }
+    
+    /* Button Styling */
+    ion-button {
+      --background:rgba(4, 44, 71, 0.5);
+      --color: #ffffff;
+      font-size: 1.1rem;
+      width: 90%;
+      margin-top: 20px;
+    }
+    
+    ion-button:hover {
+      --background: #4facfe;
+    }
+  
+    ion-card{
+      margin-top: 70px;
+    }
+    @media (min-width:768px) {
+      
+  
+      ion-card{
+        max-width: 400px;
+        margin: 0 auto;
+        margin-top: 100px;
+      }
+  
+  
+    }
+    

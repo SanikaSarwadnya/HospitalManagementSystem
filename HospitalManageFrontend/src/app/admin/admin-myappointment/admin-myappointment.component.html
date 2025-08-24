@@ -1,0 +1,102 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Admin</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="doctor-info">
+    <ion-avatar>
+      <img [src]="DoctordetailImage" alt="Doctor Image">
+    </ion-avatar>
+    <div class="doctor-details">
+      <h3>{{ DoctordetailName }}</h3>
+      <p>{{ DoctordetailMobile }}</p>
+    </div>
+  </div>
+
+  <div class="date-selection ">
+    <ion-item *ngIf="searchResults.length === 0" >
+      <ion-label>Select Doctor</ion-label>
+      <ion-select [(ngModel)]="selectedDoctorId" (ionChange)="onDoctorChange($event)">
+        <ion-select-option *ngFor="let doctor of Doctors" [value]="doctor.doctor_id">
+          {{ doctor.doctor_name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <div class="selectDate mt-2">
+      <ion-label>Select Date:</ion-label>
+      <ion-input type="date" [(ngModel)]="selectedDate" (ngModelChange)="onDateChange($event)" class=""></ion-input>
+    </div>
+
+    <!-- Add a button to trigger fetching of appointments -->
+    <div class="center mt-2">
+      <ion-button style="font-size: smaller;" [disabled]="!selectedDoctorId || !selectedDate"
+        (click)="fetchAppointments()">
+        Show
+      </ion-button>
+    </div>
+  </div>
+
+
+  <div class="bookings-section">
+    <h3>Appointments on {{ selectedDate | date: 'dd MMM yyyy' }}</h3>
+    <p>Total Appointments: {{ appointmentCount }}</p>
+
+    <div class="booking-slots">
+      <ion-button *ngFor="let slot of slots; let i = index"
+        [color]="getButtonColor(slot.booking_Status)" (click)="onSlotClick(slot)">
+        {{ i + 1 }}
+      </ion-button>
+    </div>
+    
+  </div>
+
+  <!-- Modal HTML -->
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="closeModal()" class="custom-modal">
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Slot Details</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeModal()">
+            <ion-icon name="close"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <div class="modal-content" *ngIf="selectedSlot">
+        <div class="completed-badge" *ngIf="selectedSlot.booking_Status === 'COMPLETE'">
+          Completed
+        </div>
+        <div class="cancelled-badge" *ngIf="selectedSlot.booking_Status === 'CANCELLED'">
+          CANCELLED
+        </div>
+
+
+        <h2 class="mt-4">Slot Details</h2>
+        <!-- <p><strong>Slot Number:</strong> {{ selectedSlot.appointment_id }}</p> -->
+        <p><strong>Appointment Name:</strong> {{ selectedSlot.appointment_name }}</p>
+        <p><strong>Daily Count:</strong> {{ selectedSlot.appointment_daily_count }}</p>
+        <p><strong>Patient Name:</strong> {{ selectedSlot.patient_name }}</p>
+        <p><strong>Patient Age:</strong> {{ selectedSlot.patient_age }}</p>
+        <p><strong>Patient Contact:</strong> {{ selectedSlot.patient_contact }}</p>
+
+        <div class="button-container" *ngIf="selectedSlot.booking_Status !== 'COMPLETE' && selectedSlot.booking_Status !== 'CANCELLED'">
+          <button ion-button class="complete-appointment-button" (click)="completeAppointment(selectedSlot.appointment_id)">Complete Appointment</button>
+        </div>
+        <div class="button-container" *ngIf="selectedSlot.booking_Status !== 'COMPLETE' && selectedSlot.booking_Status !== 'CANCELLED'">
+          <button ion-button class="complete-appointment-button" (click)="cancelAppointment(selectedSlot.appointment_id)">Cancel Appointment</button>
+        </div>
+      </div>
+    </ion-content>
+
+  </ion-modal>
+</ion-content>

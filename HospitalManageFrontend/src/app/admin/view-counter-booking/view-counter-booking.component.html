@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="primary"> <!-- Set a valid color or remove the color attribute -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>View Counter Booking</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="appointments-container">
+    <div *ngIf="appointments.length > 0; else noAppointments" class="appointmentC row">
+      <div *ngFor="let appointment of appointments" class="mx-0 px-0 col-12 col-md-6 col-lg-3">
+        <div class="appointment-card mx-2">
+          <ion-card-header>
+            <ion-card-title>Appointment Reason: {{ appointment.appointment_name }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <div class="row">
+              <p class="col-6"><strong>Doctor Name :</strong></p><p class="col-6">{{ appointment.doctor_name || 'N/A' }}</p>
+            </div>
+            <div class="row">
+              <p class="col-6"><strong>Patient Name :</strong></p><p class="col-6">{{ appointment.patient_name }}</p>
+            </div>
+            <div class="row">
+              <p class="col-6"><strong>Patient Age :</strong></p><p class="col-6">{{ appointment.patient_age }}</p>
+            </div>
+            <div class="row">
+              <p class="col-6"><strong>Gender :</strong></p><p class="col-6">{{ appointment.gender }}</p>
+            </div>
+            <div class="row">
+              <p class="col-6"><strong>Contact :</strong></p><p class="col-6">{{ appointment.patient_contact }}</p>
+            </div>
+            <div class="row">
+              <p class="col-6"><strong>Address :</strong></p><p class="col-6">{{ appointment.address }}</p>
+            </div>
+            <div class="row">
+              <p class="col-6"><strong>Appointment Date :</strong></p><p class="col-6">{{ appointment.appointment_date }}</p>
+            </div>
+          </ion-card-content>
+        </div>
+      </div>
+    </div>
+
+    <!-- Display message if there are no appointments -->
+    <ng-template #noAppointments>
+      <p>No appointments found.</p>
+    </ng-template>
+  </div>
+</ion-content>

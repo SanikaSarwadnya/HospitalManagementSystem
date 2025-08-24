@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar color="">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>All Patients Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="appointments-container ">
+    <div *ngIf="appointments.length > 0; else noAppointments " class="appointmentC row">
+      <div *ngFor="let appointment of appointments" class="mx-0 px-0 col-12 col-md-6 col-lg-3">
+
+        <div class="appointment-card mx-2">
+
+          <ion-card-header>
+            <ion-card-title>Patient Name: {{ appointment.patient_name }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            
+            <div class="row">
+              <p class="col-6"><strong>Mobile :</strong></p>
+              <p class="col-6"> {{ appointment.patient_mobile }}</p>
+            </div>
+            <div class="row">
+              <p class="col-6"><strong>Email :</strong></p>
+              <p class="col-6"> {{ appointment.patient_email }}</p>
+            </div>
+            <div class="row">
+              <p class="col-6"><strong>Date Of Birth :</strong></p>
+              <p class="col-6"> {{ appointment.date_of_birth }}</p>
+            </div>
+            <div class="row">
+              <p class="col-6"><strong>Patient Age :</strong></p>
+              <p class="col-6"> {{ appointment.patient_age }}</p>
+            </div>
+            <div class="row">
+              <p class="col-6"><strong>Address :</strong></p>
+              <p class="col-6"> {{ appointment.address }}</p>
+            </div>
+            
+          </ion-card-content>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Display message if there are no appointments -->
+    <ng-template #noAppointments>
+      <p>No appointments found.</p>
+    </ng-template>
+  </div>
+</ion-content>

@@ -1,0 +1,102 @@
+
+
+/* Ensure the header and toolbar styles don't hide the back button */
+ion-header {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+ion-toolbar {
+  --background: transparent;
+  --color: #ffffff;
+}
+
+.div1{
+  
+  background-color:rgba(169, 211, 214, 0.5);
+}
+
+  .notification-list {
+    margin: 0;
+    padding: 0;
+  }
+  
+  ion-item {
+    border-bottom: 1px solid #e0e0e0;
+    margin: 0;
+    padding: 0;
+    --padding-start: 16px;
+  }
+  
+  .notification-icon {
+    font-size: 24px;
+    color: #3880ff;
+  }
+  
+  .notification-content {
+    display: flex;
+    flex-direction: column;
+    margin-left: 12px;
+  }
+  
+  .notification-content h2 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+  }
+  
+  .notification-content p {
+    font-size: 14px;
+    color: #666;
+    margin: 2px 0;
+  }
+  
+  ion-button {
+    --padding-start: 0;
+    --padding-end: 0;
+    --border-radius: 50%;
+    --background: transparent;
+    --color: #3880ff;
+  }
+  
+  ion-button {
+    // width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    text-align: center;
+    font-weight: bold;
+    // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  ion-header {
+    --background: #ffffff;
+    --color: #2d3436;
+  
+    ion-title {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+  }
+
+  .no-notifications-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    background-color: #f4f4f4;
+  }
+  
+  .no-notifications-message {
+    text-align: center;
+    font-size: 1.2em;
+    color: #888;
+  }
+  .bg-image{
+    --background: linear-gradient(to bottom right,rgba(156, 167, 203, 0.7), rgba(108, 177, 205, 0.7));
+    background-image: url('/assets/Sthethoscope1.jpg');
+    // height: 100vh;
+    background-size: cover;
+    // background-position: center;
+    background-repeat: no-repeat;
+  }

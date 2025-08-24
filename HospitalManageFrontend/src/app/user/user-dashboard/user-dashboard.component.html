@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="openMenu()">
+        <ion-icon class="menubar" name="menu-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ patientName }}</ion-title>
+    <ion-buttons slot="end" routerLink="/user-profile">
+      <ion-avatar>
+        <img [src]="profileIMG" alt="Profile Picture" *ngIf="profileIMG">
+      </ion-avatar>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+
+  <ion-card class="banner-card">
+    <div class="banner-container" 
+         [style.transform]="transformStyle" 
+         (mouseover)="stopAutoSlide()" 
+         (mouseout)="startAutoSlide()"
+         (touchstart)="startDrag($event)" 
+         (touchmove)="drag($event)" 
+         (touchend)="endDrag()"
+         (mousedown)="startDrag($event)" 
+         (mousemove)="drag($event)" 
+         (mouseup)="endDrag()">
+      <div class="banner" *ngFor="let banner of banners">
+        <img [src]="banner.slider_image_link" alt="Banner Image" class="banner-image" />
+      </div>
+    </div>
+  </ion-card>
+  
+
+  <ion-grid class="doctor-card">
+    <div class="row">
+      <ion-col class="col-12 col-md-6" size="12" size-md="6" size-lg="4" *ngFor="let doctor of Doctors">
+        <ion-card (click)="viewDoctor(doctor.doctor_id)">
+          <ion-card-header>
+            <div class="text-center row">
+              <div class="col-4">
+                <img [src]="doctor.profile_image_link" alt="Doctor Image" class="img1" />
+                <ion-button (click)="viewDoctor(doctor.doctor_id)">
+                  View
+                </ion-button>
+              </div>
+              <div class="col-8">
+                <ion-card-title>{{doctor.doctor_name}}</ion-card-title>
+                <ion-card-subtitle>{{doctor.qualifications}}</ion-card-subtitle>
+                <ion-card-subtitle>{{doctor.specialization}}</ion-card-subtitle>
+              </div>
+            </div>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+    </div>
+  </ion-grid>
+
+  <ion-modal [isOpen]="showModal" (ionModalDidDismiss)="closeModal()" class="">
+    <ng-template>
+    <div >
+      <img [src]="selectedImage" class="modal-image" />
+    </div>
+  </ng-template>
+  </ion-modal>
+</ion-content>

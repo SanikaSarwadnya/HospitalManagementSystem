@@ -1,0 +1,125 @@
+<!-- <ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Notifications</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="notifications">
+ 
+  <ion-item>
+    <ion-label>Select Filter</ion-label>
+    <ion-select [(ngModel)]="selectedFilter" (ionChange)="filterNotifications()">
+      <ion-select-option value="all">All Notifications</ion-select-option>
+      <ion-select-option value="unseen">Unseen Notifications</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <div style="display: flex; justify-content: space-evenly;">
+    <p style="display: inline; margin: 0;">Delete All Notifications</p>
+    <ion-icon name="trash" slot="end" (click)="deleteAllNotifications()"></ion-icon>
+  </div>
+
+  <ion-list class="notification-list">
+    <ion-item *ngFor="let notification of filteredNotifications">
+      <ion-icon name="notifications-outline" slot="start" class="notification-icon"></ion-icon>
+      <ion-label class="notification-content">
+        <h2>{{ notification.appointment_name }}</h2>
+        <p>Patient: {{ notification.patient_name || 'Unknown' }}</p>
+        <p>Contact: {{ notification.patient_contact || 'Not Provided' }}</p>
+        <p>Time: {{ notification.creation_time }}</p>
+      </ion-label>
+      <ion-icon (click)="DeleteNotification(notification)" color="danger" name="trash" slot="end"></ion-icon>
+      <ion-icon (click)="markAsRead(notification)" [name]="notification.is_view ? 'checkmark-circle' : 'checkmark-circle'" 
+                  [ngStyle]="{'color': notification.is_view ? 'green' : 'red'}">
+        </ion-icon>
+    </ion-item>
+  </ion-list>
+
+</ion-content> -->
+
+<ion-header>
+  <ion-toolbar color="">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Notifications</ion-title>
+
+    <ion-icon name="trash" slot="end" (click)="deleteAllNotifications()" style="font-size: 20px;"
+      class="me-2 text-danger"></ion-icon>
+
+  </ion-toolbar>
+</ion-header>
+
+
+
+<ion-content *ngIf="notifications" class="background-image">
+  <div class="bg-image">
+    <ion-item>
+      <ion-label>Select Filter</ion-label>
+      <ion-select [(ngModel)]="selectedFilter" (ionChange)="filterNotifications()">
+        <ion-select-option value="all">All Notifications</ion-select-option>
+        <ion-select-option value="unseen">Unseen Notifications</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- <div style="display: flex; justify-content: space-evenly; align-items: center; padding: 10px 0;">
+      <p style="margin: 0;">Delete All Notifications</p>
+      <ion-icon name="trash" slot="end" (click)="deleteAllNotifications()" style="font-size: 20px;"></ion-icon>
+    </div> -->
+
+    <ion-list class="notification-list row ">
+      <div *ngFor="let notification of filteredNotifications" class="col-12 col-md-6 col-lg-3 ">
+        <div class="notification-card my-2 shadow">
+          <div lines="none" class="div1 ">
+            <div style="padding: 0;" class="bg-white d-flex p-2">
+              <ion-icon name="notifications-outline" slot="start" class="notification-icon me-3"></ion-icon>
+              <ion-card-title style="font-size: 18px; font-weight: bold; margin: 0;">{{ notification.appointment_name
+                }}</ion-card-title>
+
+              <div lines="none" style="padding: 0;" class="div1 ms-auto">
+                <div style="display: flex; justify-content: flex-end; width: 100%;">
+                  <ion-icon (click)="markAsRead(notification)"
+                    [name]="notification.is_view ? 'checkmark-circle' : 'checkmark-circle'"
+                    [ngStyle]="{'color': notification.is_view ? 'green' : 'red'}"
+                    style="font-size: 20px; margin-right: 12px;">
+                  </ion-icon>
+                  <ion-icon (click)="DeleteNotification(notification)" color="danger" name="trash"
+                    style="font-size: 20px;"></ion-icon>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div lines="none" style="padding: 0;" class="div1 p-2">
+            <ion-label>
+              <div class="row">
+                <p class="col-6">Patient : </p>
+                <p class="col-6"> {{ notification.patient_name || 'Unknown' }}</p>
+              </div>
+              <div class="row">
+                <p class="col-6">Contact : </p>
+                <p class="col-6"> {{ notification.patient_contact || 'Not Provided' }}</p>
+              </div>
+              <div class="row">
+                <p class="col-6">Time : </p>
+                <p class="col-6"> {{ notification.creation_time }}</p>
+              </div>
+            </ion-label>
+          </div>
+
+        </div>
+      </div>
+    </ion-list>
+
+
+    <!-- <div class="row">
+  <div class="col-lg-4">sdfghjhgfds</div>
+  <div class="col-lg-4">sdfghjhgfds</div>
+  <div class="col-lg-4">sdfghjhgfds</div>
+</div> -->
+
+  </div>
+</ion-content>

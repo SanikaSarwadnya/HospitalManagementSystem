@@ -1,0 +1,75 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/user-dashboard">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>My Appointments</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content pullingText="Pull down to refresh..."></ion-refresher-content>
+  </ion-refresher>
+  
+  <div class="appointments-container">
+    <div *ngIf="appointments.length > 0; else noAppointments">
+      <div *ngFor="let appointment of appointments" class="appointment-card">
+        <!-- Status Badge -->
+        <ion-badge 
+          class="status-badge"
+          [ngClass]="{
+            'success-badge': appointment.booking_Status == 'COMPLETE',
+            'danger-badge': appointment.booking_Status == 'CANCELLED',
+            'warning-badge': appointment.booking_Status == 'ACCEPT'
+          }">
+          {{ appointment.booking_Status }}
+        </ion-badge>
+
+        <div class="mt-2 pt-4 ">
+          <h3 class="px-2 px-md-4">Appointment Name : {{ appointment.appointment_name }}</h3>
+          
+        <ion-item class="row">
+          <p class="col-7 col-md-6">Doctor Name :</p>
+          <p class="col-5 col-md-6">{{ appointment.doctor_name }}</p>
+        </ion-item>
+        <ion-item class="row">
+          <p class="col-7 col-md-6">Booking Type : </p><p class="col-5 col-md-6"> {{ appointment.booking_Type }}</p>
+        </ion-item>
+        <ion-item class="row">
+        <p class="col-7 col-md-6">Patient Name : </p><p class="col-5 col-md-6"> {{ appointment.patient_name }}</p>
+        </ion-item>
+        <ion-item class="row">
+        <p class="col-7 col-md-6">Age : </p><p class="col-5 col-md-6"> {{ appointment.patient_age }}</p>
+        </ion-item>
+        <ion-item class="row">
+        <p class="col-7 col-md-6">Gender : </p><p class="col-5 col-md-6"> {{ appointment.gender }}</p>
+        </ion-item>
+        <ion-item class="row">
+        <p class="col-7 col-md-6">Contact : </p><p class="col-5 col-md-6"> {{ appointment.patient_contact }}</p>
+        </ion-item>
+        <ion-item class="row">
+        <p class="col-7 col-md-6">Address : </p><p class="col-5 col-md-6"> {{ appointment.address }}</p>
+        </ion-item>
+        <ion-item class="row">
+        <p class="col-7 col-md-6">Appointment Date : </p><p class="col-5 col-md-6"> {{ appointment.appointment_date }}</p>
+        </ion-item>
+        <!-- <p>Booking Status : </p><p> {{ appointment.booking_Status }}</p> -->
+        </div>
+        <div style="display: flex; justify-content: center;">
+          <ion-button color="danger" class="cancelAppointment mb-2 mb-md-4" *ngIf="appointment.booking_Status == 'ACCEPT'" (click)="cancelAppointment(appointment.appointment_id)">Cancel</ion-button>
+        </div>
+        <p style="color: red; text-align: center; margin-top: 10px;" *ngIf="!doctorStatus">
+         Doctor is not available right now in the Hospiotal but you can still visit hospital after doctor is avalable !
+        </p>
+      </div> 
+    </div>   
+
+    <ng-template #noAppointments>
+      <p>No appointments found.</p>
+    </ng-template>
+  </div>
+</ion-content>

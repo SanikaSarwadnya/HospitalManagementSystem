@@ -1,0 +1,82 @@
+.appointments-container {
+  padding: 20px;
+  // background-color: #f4f4f4;
+}
+
+ion-content {
+  --background: radial-gradient(circle, #f0f4f9 20%, #e0f7f1 100%);
+}
+
+p{
+  margin-bottom: 3px;
+}
+
+ion-item {
+  --background: transparent;
+  --border-color: rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  margin: 10px 0;
+  color: rgb(0, 0, 0);
+}
+
+.appointment-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  // padding: 20px;
+  margin-bottom: 20px;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.appointment-card:hover {
+  transform: scale(1.02);
+}
+
+.appointment-card h3 {
+  font-size: 1.5em;
+  color: #3880ff;
+}
+
+ion-header{
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+ion-toolbar {
+  --background: transparent;
+  color: white;
+}
+
+.appointment-card p {
+  font-size: 1em;
+  color: #333;
+}
+
+ion-header {
+  --background: #3880ff;
+  --color: #fff;
+}
+
+/* Badge Styles */
+.status-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 0.8em;
+  padding: 7px 15px;
+}
+
+.success-badge {
+  background-color: #10dc60;
+  color: #fff;
+}
+
+.danger-badge {
+  background-color: #f04141;
+  color: #fff;
+}
+
+.warning-badge {
+  background-color: #ffce00;
+  color: #fff;
+}

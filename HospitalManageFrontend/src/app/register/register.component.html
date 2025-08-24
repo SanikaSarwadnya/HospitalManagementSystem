@@ -1,0 +1,111 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Register User</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="register-form-container">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      <h2>Sign Up</h2>
+      
+      <div class="form-group">
+        <label for="patient_name">Full Name</label>
+        <input 
+          type="text" 
+          id="patient_name" 
+          formControlName="patient_name" 
+          placeholder="Enter your full name" 
+          (input)="validateInput($event)">
+        <div *ngIf="registerForm.get('patient_name')?.touched && registerForm.get('patient_name')?.invalid">
+          <small *ngIf="registerForm.get('patient_name')?.errors?.['required']" class="error-message">Full Name is required.</small>
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="patient_email">Email</label>
+        <input 
+          type="email" 
+          id="patient_email" 
+          formControlName="patient_email" 
+          placeholder="Enter your email" 
+          (input)="validateEmail($event)">
+        <div *ngIf="registerForm.get('patient_email')?.touched && registerForm.get('patient_email')?.invalid">
+          <small *ngIf="registerForm.get('patient_email')?.errors?.['required']" class="error-message">Email is required.</small>
+          <small *ngIf="registerForm.get('patient_email')?.errors?.['email']" class="error-message">Invalid email format.</small>
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="patient_mobile">Mobile Number</label>
+        <input 
+          type="tel" 
+          id="patient_mobile" 
+          formControlName="patient_mobile" 
+          placeholder="Enter your mobile number" 
+          (input)="validateNumber($event)" maxlength="10">
+        <div *ngIf="registerForm.get('patient_mobile')?.touched && registerForm.get('patient_mobile')?.invalid">
+          <small *ngIf="registerForm.get('patient_mobile')?.errors?.['required']" class="error-message">Mobile Number is required.</small>
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="patient_password">Password</label>
+        <div class="password-container">
+          <input 
+            [type]="passwordVisible ? 'text' : 'password'" 
+            id="patient_password" 
+            formControlName="patient_password" 
+            placeholder="Enter your password">
+          <ion-icon 
+            name="{{ passwordVisible ? 'eye-off' : 'eye' }}" 
+            (click)="togglePasswordVisibility()" 
+            class="eye-icon">
+          </ion-icon>
+        </div>
+        <div *ngIf="registerForm.get('patient_password')?.touched && registerForm.get('patient_password')?.invalid">
+          <small *ngIf="registerForm.get('patient_password')?.errors?.['required']" class="error-message">Password is required.</small>
+        </div>
+      </div>
+      
+  
+      <div class="form-group">
+        <label for="address">Address</label>
+        <input 
+          type="text" 
+          id="address" 
+          formControlName="address" 
+          placeholder="Enter your address">
+        <div *ngIf="registerForm.get('address')?.touched && registerForm.get('address')?.invalid">
+          <small *ngIf="registerForm.get('address')?.errors?.['required']" class="error-message">Address is required.</small>
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="date_of_birth">Date of Birth</label>
+        <input 
+          type="date" 
+          id="date_of_birth" 
+          formControlName="date_of_birth" 
+          required>
+        <div *ngIf="registerForm.get('date_of_birth')?.touched && registerForm.get('date_of_birth')?.invalid">
+          <small *ngIf="registerForm.get('date_of_birth')?.errors?.['required']" class="error-message">Date of Birth is required.</small>
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="profileImage">Profile Picture</label>
+        <input 
+          type="file" 
+          id="profileImage" 
+          (change)="onFileChange($event)">
+      </div>
+  
+      <button type="submit" class="register-button">Register</button>
+    </form>
+  </div>
+  
+</ion-content>

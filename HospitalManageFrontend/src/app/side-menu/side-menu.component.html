@@ -1,0 +1,89 @@
+<ion-menu
+  side="start"
+  menuId="mainMenu"
+  contentId="main-content"
+  (ionDidOpen)="updateUserRole()"
+>
+  <ion-header>
+    <ion-toolbar>
+      <ion-title class="">{{
+        userRole == "doctor" ? "Doctor Menu" : "Patient Menu"
+      }}</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+    <ion-list>
+      <!-- Doctor Menu Items -->
+      <ng-container *ngIf="userRole == 'doctor'">
+        <ion-item (click)="NavigateToAdminProfile()">
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-label>Profile</ion-label>
+        </ion-item>
+        <ion-item (click)="NavigateToAdminMyAppointment()">
+          <ion-icon name="calendar-outline" slot="start"></ion-icon>
+          <ion-label>Appointment</ion-label>
+        </ion-item>
+        <ion-item (click)="NavigateToAdminAllPatients()">
+          <ion-icon name="people-outline" slot="start"></ion-icon>
+          <ion-label>All Patients</ion-label>
+        </ion-item>
+        <ion-item (click)="NavigateToAdminNotifications()">
+          <ion-icon name="clipboard-outline" slot="start"></ion-icon>
+          <ion-label>Notification's</ion-label>
+        </ion-item>
+        <ion-item (click)="NavigateToAdminCounterBooking()">
+          <ion-icon name="calendar-number-outline" slot="start"></ion-icon>
+          <ion-label>Counter Bookings</ion-label>
+        </ion-item>
+        <ion-item (click)="viewCounterBooking()">
+          <ion-icon name="eye-outline" slot="start"></ion-icon>
+          <ion-label>View Counter Booking</ion-label>
+        </ion-item>
+        <ion-item (click)="ChangePassword()">
+          <ion-icon name="key-outline" slot="start"></ion-icon>
+          <ion-label>Change Password</ion-label>
+        </ion-item>
+        <ion-item (click)="banner()">
+          <ion-icon name="newspaper-outline" slot="start"></ion-icon>
+          <ion-label>Banner</ion-label>
+        </ion-item>
+
+        <ion-item (click)="logout()">
+          <ion-icon name="person-add-outline" slot="start"></ion-icon>
+          <ion-label>Logout</ion-label>
+        </ion-item>
+      </ng-container>
+
+      <!-- Patient Menu Items -->
+      <ng-container *ngIf="userRole == 'patient'">
+        <ion-item (click)="NavigateToPatientProfile()">
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-label>Profile</ion-label>
+        </ion-item>
+        <ion-item (click)="NavigateToUserMyAppointment()">
+          <ion-icon name="calendar-outline" slot="start"></ion-icon>
+          <ion-label>Appointments</ion-label>
+        </ion-item>
+        <ion-item (click)="UserChangePassword()">
+          <ion-icon name="key-outline" slot="start"></ion-icon>
+          <ion-label>Change Password</ion-label>
+        </ion-item>
+
+        <ion-item (click)="NavigateToPatientHelp()">
+          <ion-icon name="help-circle-outline" slot="start"></ion-icon>
+          <ion-label>Help Center</ion-label>
+        </ion-item>
+        <ion-item (click)="logout()">
+          <ion-icon name="person-add-outline" slot="start"></ion-icon>
+          <ion-label>Logout</ion-label>
+        </ion-item>
+      </ng-container>
+    </ion-list>
+  </ion-content>
+</ion-menu>
+
+<!-- Main content that this menu controls -->
+<div id="main-content">
+  <ng-content></ng-content>
+</div>

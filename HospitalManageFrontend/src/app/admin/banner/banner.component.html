@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Banner Advertisement</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+  <ion-card class="ion-padding rounded-4">
+    <form (ngSubmit)="uploadBanner()">
+      <h2 class="form-title">Upload Banner Images</h2>
+      <ion-item>
+        <ion-label>Select Images</ion-label>
+        <input
+          type="file"
+          (change)="onFileSelected($event)"
+          multiple
+          accept="image/*"
+        />
+      </ion-item>
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+      <ion-button expand="full" type="submit">Upload Banner</ion-button>
+    </form>
+  </ion-card>
+
+  <ion-card *ngIf="banners.length > 0" class="ion-padding rounded-4">
+    <h2 class="form-title">Uploaded Banners</h2>
+    <div
+      *ngFor="let banner of banners"
+      class="banner-item row mb-4 bg-light rounded-4 p-2"
+    >
+      <div class="col-10">
+        <img [src]="banner.slider_image_link" alt="Banner Image" />
+      </div>
+      <div class="col-2 align">
+        <span
+          (click)="deleteBanner(banner.slider_image_id)"
+          class="text-danger fs-3"
+        >
+          <ion-icon name="trash"></ion-icon>
+        </span>
+      </div>
+    </div>
+  </ion-card>
+</ion-content>
